@@ -38,33 +38,28 @@ conscientiousness, extraversion, agreeableness, neuroticism).
 
 ## Data snapshot
 
-- 5 models, 6 text types, 3 word floors, default decoding settings only
-- ~100 generated texts per model x type x floor
-- Human baseline: 9,820 scored RAID human documents (943-1,781 per text type)
+- 16 models run via OpenRouter, 6 text types, one word floor (500+), default decoding settings only
+- ~100 generated texts per model x type; 114 of 9,792 generated texts are not counted
+  (refusals, abstentions, truncated or filtered responses)
+- Human baseline: 9,654 scored RAID human documents (841-1,781 per text type), English, 100+ words
 
 ## Known limitations — read before drawing conclusions
 
-This is a working preview, not a result. Five issues are known and unresolved:
+This is a working preview, not a result. Four issues are known and unresolved:
 
 1. **Length.** The word floor applies only to the model side; the human denominator is
-   always at the human documents' natural length. At the 500+ and 1000+ floors the models
-   write 700-1,600 words while RAID's Reddit, abstracts and Wikipedia documents top out at
-   374, 312 and 346 words — there is no human text of comparable length in those cells.
-   Scoring noise falls with document length, so the percentages are not comparable across
-   floors.
-2. **The `reviews` denominator is inflated ~17.5%.** 102 of 943 human review documents are
-   under 100 words, which is below the models' own minimum, and their scores are much
-   noisier. Every `reviews` percentage here is correspondingly too low.
-3. **What the human baseline is.** RAID has no author field. Only Reddit posts and IMDb
+   always at the human documents' natural length. Models write 520-1,090 words on average per
+   cell, while RAID's Reddit, abstracts and Wikipedia documents top out at 374, 312 and 346
+   words, so there is no human text of comparable length in those cells. Scoring noise falls
+   with document length.
+2. **What the human baseline is.** RAID has no author field. Only Reddit posts and IMDb
    reviews are individually authored; Wikipedia articles, BBC news, arXiv abstracts and the
    `books` plot summaries are collaborative or institutional, so in those four types the
    denominator is genre variance, not between-person variance.
-4. **Who the humans are.** There are no demographics for the human writers, and the number
-   of distinct writers behind the 9,820 documents is unknown. Expect selection biases
+3. **Who the humans are.** There are no demographics for the human writers, and the number
+   of distinct writers behind the 9,654 documents is unknown. Expect selection biases
    (for example, who posts on Reddit or writes film reviews).
-5. **Precision.** Each cell has ~100 texts. Bootstrap 95% CIs on Overall at the 500+ floor
-   overlap for the top two models, and the two DeepSeek models are genuinely tied rather
-   than tied by rounding. Read the ranks as rough tiers.
+4. **Precision.** Each cell has ~100 texts. Read the ranks as rough tiers.
 
 "Default settings" also differ by provider, and decoding temperature affects output
 diversity directly.
