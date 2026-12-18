@@ -101,9 +101,6 @@ h1 { font-family: var(--serif); font-weight: 400; font-size: 36px; line-height: 
 .marker { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--marker); }
 .bar-value { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
 .head-note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: var(--ink-2); }
-.card-foot { padding: 14px; text-align: center; border-top: 1px solid var(--line); }
-.card-foot a { color: var(--link); text-decoration: none; }
-.card-foot a:hover { text-decoration: underline; }
 
 /* leaderboard */
 .board-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; align-items: start; }
@@ -142,10 +139,6 @@ a.model-name:hover { text-decoration: underline; }
 .model-sub { font-size: 12px; color: var(--ink-2); }
 tr.human td { background: var(--panel-2); }
 tr.row:hover td { background: var(--panel-2); }
-.variety-cell { display: inline-flex; align-items: center; gap: 10px; }
-.variety-cell .track { width: 64px; height: 10px; }
-.variety-cell .marker { top: -3px; bottom: -3px; }
-.variety-cell b { width: 42px; text-align: right; }
 .table-note { margin: 10px 4px 0; font-size: 13px; color: var(--ink-2); }
 
 /* model page */
@@ -269,7 +262,7 @@ const LB = window.SITE_DATA.leaderboard;
 const KDE = window.SITE_DATA.kde;
 const TRAITS = LB.traits;
 const TYPES = LB.domains;
-// Mockup labels, not from the data export; check before publishing.
+// Maker and access labels, written by hand; not from the data export.
 const ORG = {
   "llama-3.1-8b": { org: "Meta", access: "Open weights" },
   "llama-4": { org: "Meta", access: "Open weights" },
@@ -881,10 +874,12 @@ function chartTip(m, t, type) {
 function aboutView() {
   // Documents behind the human SD, per text type; the same sample the KDE curves draw.
   const humanDocs = TYPES.map(t => LB.human[t].n);
+  const fewest = LB.cells.filter(c => c.domain !== "all").reduce((a, c) => c.n < a.n ? c : a);
   const sections = [
     ["What we measure", [
       "Each model wrote about 100 texts per text type, asked for at least 500 words, with default sampling settings. All models were run through OpenRouter, with thinking switched off for models that have it, except Claude Sonnet, Claude Opus and Gemini, which cannot switch it off and ran at the lowest effort.",
       "Answers that did not do the task (refusals, “I don't know this topic” replies, truncated or non-English texts) are not counted.",
+      `Some models therefore have fewer texts for a type. The fewest is ${int(fewest.n)} (${MODELS.get(fewest.model).label}, ${TYPE[fewest.domain].label}); fewer texts make both score and variety less certain.`,
       "A language-based assessment (built with DLATK) scored every text on the Big Five traits: openness, conscientiousness, extraversion, agreeableness and neuroticism.",
     ]],
     ["Score", [
