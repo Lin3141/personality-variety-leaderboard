@@ -39,7 +39,7 @@ conscientiousness, extraversion, agreeableness, neuroticism).
 ## Data snapshot
 
 - 16 models run via OpenRouter, 6 text types, one word floor (500+), default decoding settings only
-- ~100 generated texts per model x type; 114 of 9,792 generated texts are not counted
+- ~100 generated texts per model x type (fewest: 65, Claude Haiku 5.5 on Wikipedia); 114 of 9,792 generated texts are not counted
   (refusals, abstentions, truncated or filtered responses)
 - Human baseline: 9,654 scored RAID human documents (841-1,781 per text type), English, 100+ words
 
